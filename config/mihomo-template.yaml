@@ -1,0 +1,174 @@
+port: 7890
+socks-port: 7891
+allow-lan: false
+mode: Rule
+log-level: info
+external-controller: 127.0.0.1:9090
+unified-delay: true
+
+# DNS 配置
+dns:
+  enable: true
+  use-hosts: true
+  nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+    - tls://dns.google:853
+    - tls://8.8.8.8:853
+    - https://dns.google/dns-query
+    - https://8.8.8.8/dns-query
+  default-nameserver:
+    - 119.29.29.29
+    - 223.5.5.5
+    - 223.6.6.6
+
+# 代理节点配置（需要替换为实际订阅内容）
+proxies:
+  # 这里会被订阅内容替换
+  # 或者手动添加节点配置
+
+# 代理组配置 - Best Practice 优先级
+proxy-groups:
+  # 主选择节点 - 开发场景优化
+  - name: 🔰 选择节点
+    type: select
+    proxies:
+      - 🇬🇧 英国节点  # GitHub/Anthropic API 最优
+      - 🇺🇲 美国节点  # 美国服务最优
+      - 🇸🇬 新加坡节点  # 亚太平衡
+      - 🇯🇵 日本节点  # 低延迟
+      - 🇭🇰 香港节点  # 国内访问最优
+      - DIRECT
+
+  # AI/API 专用组
+  - name: 🤖 AI服务
+    type: select
+    proxies:
+      - 🇬🇧 英国节点  # Anthropic 最优
+      - 🇺🇲 美国节点  # OpenAI 最优
+      - 🇸🇬 新加坡节点  # 亚太 CDN
+      - 🔰 选择节点
+
+  # GitHub 专用组
+  - name: 🐙 GitHub
+    type: select
+    proxies:
+      - 🇬🇧 英国节点  # GitHub 欧洲节点
+      - 🇺🇲 美国节点  # GitHub 美国节点
+      - 🇸🇬 新加坡节点  # GitHub 亚太节点
+      - 🔰 选择节点
+
+  # 下载专用组
+  - name: 📥 下载
+    type: select
+    proxies:
+      - 🇯🇵 日本节点  # IEPL 低延迟
+      - 🇭🇰 香港节点  # IEPL 高带宽
+      - 🇸🇬 新加坡节点
+      - DIRECT
+
+  # Cloudflare 服务
+  - name: 🌩️ Cloudflare
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+
+  # OneDrive
+  - name: ☁️ OneDrive
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - 🇯🇵 日本节点
+      - DIRECT
+
+  # 流媒体
+  - name: 🎬 流媒体
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - 🇭🇰 香港节点
+      - 🇨🇳 台湾节点
+      - 🇯🇵 日本节点
+      - 🇸🇬 新加坡节点
+
+  # 国内网站
+  - name: 🇨🇳 国内网站
+    type: select
+    proxies:
+      - DIRECT
+      - 🔰 选择节点
+
+  # 广告拦截
+  - name: 🛑 拦截广告
+    type: select
+    proxies:
+      - REJECT
+      - DIRECT
+
+  # 漏网之鱼
+  - name: 🐟 漏网之鱼
+    type: select
+    proxies:
+      - 🔰 选择节点
+      - DIRECT
+
+# 分流规则 - Best Practice
+rules:
+  # AI 服务
+  - DOMAIN-SUFFIX,anthropic.com,🤖 AI服务
+  - DOMAIN-SUFFIX,claude.ai,🤖 AI服务
+  - DOMAIN-SUFFIX,openai.com,🤖 AI服务
+  - DOMAIN-SUFFIX,openai-proxy.miracleplus.com,🤖 AI服务
+  - DOMAIN-KEYWORD,openai,🤖 AI服务
+  - DOMAIN-KEYWORD,anthropic,🤖 AI服务
+
+  # GitHub
+  - DOMAIN-SUFFIX,github.com,🐙 GitHub
+  - DOMAIN-SUFFIX,githubusercontent.com,🐙 GitHub
+  - DOMAIN-SUFFIX,github.io,🐙 GitHub
+  - DOMAIN-SUFFIX,githubassets.com,🐙 GitHub
+  - DOMAIN-SUFFIX,githubapp.com,🐙 GitHub
+
+  # NPM Registry
+  - DOMAIN-SUFFIX,npmjs.org,🌩️ Cloudflare
+  - DOMAIN-SUFFIX,npmjs.com,🌩️ Cloudflare
+
+  # Cloudflare
+  - DOMAIN-SUFFIX,cloudflare.com,🌩️ Cloudflare
+  - DOMAIN-SUFFIX,workers.dev,🌩️ Cloudflare
+  - IP-CIDR,104.16.0.0/13,🌩️ Cloudflare,no-resolve
+
+  # OneDrive
+  - DOMAIN-SUFFIX,onedrive.com,☁️ OneDrive
+  - DOMAIN-SUFFIX,onedrive.live.com,☁️ OneDrive
+  - DOMAIN-SUFFIX,sharepoint.com,☁️ OneDrive
+
+  # 流媒体
+  - DOMAIN-SUFFIX,netflix.com,🎬 流媒体
+  - DOMAIN-SUFFIX,youtube.com,🎬 流媒体
+  - DOMAIN-SUFFIX,googlevideo.com,🎬 流媒体
+  - DOMAIN-SUFFIX,bilibili.com,🎬 流媒体
+  - DOMAIN-SUFFIX,acgvideo.com,🎬 流媒体
+
+  # 广告拦截
+  - DOMAIN-SUFFIX,doubleclick.net,🛑 拦截广告
+  - DOMAIN-KEYWORD,adservice,🛑 拦截广告
+  - DOMAIN-KEYWORD,analytics,🛑 拦截广告
+
+  # 国内网站
+  - DOMAIN-SUFFIX,cn,🇨🇳 国内网站
+  - DOMAIN-KEYWORD,baidu,🇨🇳 国内网站
+  - DOMAIN-KEYWORD,taobao,🇨🇳 国内网站
+  - DOMAIN-KEYWORD,alipay,🇨🇳 国内网站
+  - GEOIP,CN,🇨🇳 国内网站
+
+  # 局域网
+  - IP-CIDR,192.168.0.0/16,DIRECT
+  - IP-CIDR,10.0.0.0/8,DIRECT
+  - IP-CIDR,172.16.0.0/12,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT
+
+  # 最终规则
+  - MATCH,🐟 漏网之鱼

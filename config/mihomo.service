@@ -1,0 +1,13 @@
+[Unit]
+Description=Mihomo (Clash.Meta) Service
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/mihomo -f /etc/mihomo/config.yaml -d /etc/mihomo
+Restart=always
+RestartSec=10
+User=root
+WorkingDirectory=/etc/mihomo
+
+[Install]
+WantedBy=multi-user.target
