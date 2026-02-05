@@ -138,7 +138,7 @@ cp /etc/mihomo/config.yaml .
 # 提交到私有仓库
 git add config.yaml
 git commit -m "My mihomo config"
-git remote add origin git@github.com:YOUR_USERNAME/mihomo-private-config.git
+git remote add origin git@github.com:Xaiver03/mihomo-private-config.git
 git push -u origin main
 ```
 
@@ -191,7 +191,7 @@ A:
 
 ```bash
 # 1. 克隆安装脚本仓库
-git clone https://github.com/YOUR_USERNAME/proxy-setup.git
+git clone https://github.com/Xaiver03/proxy-setup.git
 cd proxy-setup
 
 # 2. 使用订阅链接安装

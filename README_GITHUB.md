@@ -21,10 +21,10 @@
 cd /opt/proxy-setup
 
 # 添加远程仓库
-git remote add origin https://github.com/YOUR_USERNAME/proxy-setup.git
+git remote add origin https://github.com/Xaiver03/proxy-setup.git
 
 # 或者使用 SSH（推荐）
-git remote add origin git@github.com:YOUR_USERNAME/proxy-setup.git
+git remote add origin git@github.com:Xaiver03/proxy-setup.git
 
 # 推送代码
 git branch -M main
@@ -33,7 +33,7 @@ git push -u origin main
 
 ### 步骤 3：验证
 
-访问 `https://github.com/YOUR_USERNAME/proxy-setup` 查看你的仓库。
+访问 `https://github.com/Xaiver03/proxy-setup` 查看你的仓库。
 
 ## 方法 2：使用 GitHub CLI
 
@@ -75,7 +75,7 @@ gh repo create proxy-setup --private --source=. --remote=origin --push
 cd /opt/proxy-setup
 
 # 添加远程仓库
-git remote add origin https://github.com/YOUR_USERNAME/proxy-setup.git
+git remote add origin https://github.com/Xaiver03/proxy-setup.git
 
 # 推送代码
 git push -u origin main
@@ -120,17 +120,17 @@ ssh -T git@github.com
 
 1. **README.md**
    ```bash
-   sed -i 's/YOUR_USERNAME/你的GitHub用户名/g' README.md
+   sed -i 's/Xaiver03/你的GitHub用户名/g' README.md
    ```
 
 2. **QUICK_START.md**
    ```bash
-   sed -i 's/YOUR_USERNAME/你的GitHub用户名/g' QUICK_START.md
+   sed -i 's/Xaiver03/你的GitHub用户名/g' QUICK_START.md
    ```
 
 3. **docs/config-guide.md**
    ```bash
-   sed -i 's/YOUR_USERNAME/你的GitHub用户名/g' docs/config-guide.md
+   sed -i 's/Xaiver03/你的GitHub用户名/g' docs/config-guide.md
    ```
 
 然后提交更改：

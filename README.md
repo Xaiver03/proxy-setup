@@ -16,13 +16,13 @@
 ### 一键安装
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_USERNAME/proxy-setup/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Xaiver03/proxy-setup/main/install.sh | bash
 ```
 
 或者手动安装：
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/proxy-setup.git
+git clone https://github.com/Xaiver03/proxy-setup.git
 cd proxy-setup
 chmod +x install.sh
 ./install.sh

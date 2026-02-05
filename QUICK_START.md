@@ -11,7 +11,7 @@
 ### 步骤 1：克隆仓库
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/proxy-setup.git
+git clone https://github.com/Xaiver03/proxy-setup.git
 cd proxy-setup
 ```
 
@@ -69,4 +69,4 @@ clash test         # 测试连接
 
 - 查看 [配置指南](docs/config-guide.md)
 - 查看 [配置示例](docs/config-example.md)
-- 提交 [Issue](https://github.com/YOUR_USERNAME/proxy-setup/issues)
+- 提交 [Issue](https://github.com/Xaiver03/proxy-setup/issues)
